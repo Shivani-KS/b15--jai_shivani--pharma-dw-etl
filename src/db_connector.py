@@ -1,7 +1,7 @@
 ###############################################################################
 # Script Name: cleansing.py
 # Objective: Applies reusable cleansing rules to HCP and product source records.
-# Created by: Shivani 
+# Created by: Jai Shivani 
 # Created date: 2026-12-19
 # Modified date: 2026-12-19
 # Modified by: Jai Shivani
