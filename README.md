@@ -64,7 +64,6 @@ dataeng_pharma/
 │   ├── cleaning.py
 │   ├── db_connector.py
 │   ├── etl_dim_hcp.py
-│   ├── etl_dim_hcp_incremental.py
 │   ├── etl_dim_product.py
 │   └── etl_fact_sales.py
 │
@@ -152,18 +151,7 @@ Script: `src/etl_dim_hcp.py`
 - Generate surrogate keys.
 - Load the cleaned records into Dim_HCP.
 
-### Step 3: HCP Incremental Loading and SCD Type 2
 
-Script: `src/etl_dim_hcp_incremental.py`
-
-- Read HCP Day 2 source data.
-- Identify new and modified HCP records.
-- Compare incoming records with existing dimension records.
-- Insert new HCPs.
-- Identify changes in existing HCP attributes.
-- Expire the previous record when a tracked change occurs.
-- Insert a new version with updated information.
-- Maintain historical records without overwriting them.
 
 SCD Type 2 validity rules:
 
@@ -172,7 +160,7 @@ SCD Type 2 validity rules:
 - Old record end date: `2026-12-05 23:59:59`
 - New record start date: `2026-12-06 00:00:00`
 
-### Step 4: Product Dimension Loading
+### Step 3: Product Dimension Loading
 
 Script: `src/etl_dim_product.py`
 
@@ -184,7 +172,7 @@ Script: `src/etl_dim_product.py`
 - Derive launch_year from launch_date.
 - Insert new products or update existing products using SCD Type 1 logic.
 
-### Step 5: Fact Sales Loading
+### Step 4: Fact Sales Loading
 
 Script: `src/etl_fact_sales.py`
 
@@ -285,11 +273,7 @@ python -m src.etl_dim_hcp
 
 **3. Load incremental HCP data and apply SCD Type 2.**
 
-```bash
-python -m src.etl_dim_hcp_incremental
-```
 
-**4. Load product dimension data.**
 
 ```bash
 python -m src.etl_dim_product
